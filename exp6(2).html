@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GST Calculator</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 20px;
+            width: 340px;
+            text-align: center;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            color: #374151;
+            text-align: left;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            transition: border 0.2s;
+        }
+        input[type="number"]:focus, select:focus {
+            border-color: #2563eb;
+        }
+        .results {
+            margin-top: 15px;
+            text-align: left;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f9fafb;
+        }
+        .results p {
+            margin: 6px 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: #111827;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>GST Calculator</h2>
+        
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount" value="20000">
+        
+        <label for="gstRate">GST (%)</label>
+        <select id="gstRate">
+            <option value="3">3%</option>
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18">18%</option>
+            <option value="28">28%</option>
+        </select>
+        
+        <div class="results">
+            <p id="actual">Actual Amount: 0.00</p>
+            <p id="gst">GST: 0.00</p>
+            <p id="total">Total: 0.00</p>
+        </div>
+        
+        <button id="reset">Reset</button>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            function calculateGST(){
+                let amount = parseFloat($("#amount").val());
+                let gstPercent = parseFloat($("#gstRate").val());
+                
+                if(isNaN(amount) || amount <= 0){
+                    $("#actual").text("Actual Amount: 0.00");
+                    $("#gst").text("GST: 0.00");
+                    $("#total").text("Total: 0.00");
+                    return;
+                }
+
+                let gstAmount = (amount * gstPercent / 100).toFixed(2);
+                let totalAmount = (amount + parseFloat(gstAmount)).toFixed(2);
+
+                $("#actual").text("Actual Amount: " + amount.toFixed(2));
+                $("#gst").text("GST: " + gstAmount);
+                $("#total").text("Total: " + totalAmount);
+            }
+
+            $("#amount").on("keyup change", calculateGST);
+            $("#gstRate").on("change", calculateGST);
+
+            $("#reset").click(function(){
+                $("#amount").val("");
+                $("#gstRate").val("3");
+                $("#actual").text("Actual Amount: 0.00");
+                $("#gst").text("GST: 0.00");
+                $("#total").text("Total: 0.00");
+            });
+
+            calculateGST();
+        });
+    </script>
+</body>
+</html>
